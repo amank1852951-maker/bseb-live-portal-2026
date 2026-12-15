@@ -1,1707 +1,1006 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#140928" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>अभी सरकार • BSEB पोर्टल (कक्षा 10वीं व 12वीं)</title>
-  <link id="dynamic-manifest-link" rel="manifest" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>अभी सरकार • BSEB पोर्टल — नया डेमो</title>
   <style>
-    /* =====================================================================
-       DESIGN TOKENS: DARK VIOLET & GOLD THEME
-       ===================================================================== */
     :root {
-      --bg-deep: #0d061a;
-      --bg-card: #1a0d33;
-      --bg-card-alt: #241247;
-      --border-violet: #4b278d;
-      --gold: #f5b921;
-      --gold-light: #ffd86b;
-      --gold-dark: #c48d08;
-      --text-main: #ffffff;
-      --text-muted: #d1c2eb;
-      --green: #16a34a;
-      --green-dark: #14532d;
-      --red: #dc2626;
-      --shadow-main: 0 12px 28px rgba(0, 0, 0, 0.55);
+      --bg1: #2a1059;
+      --bg2: #14072b;
+      --card: #1f0d40;
+      --card2: #2d145c;
+      --line: #5b32ab;
+      --gold: #f5c542;
+      --gold2: #ffe58f;
+      --txt: #ffffff;
+      --muted: #dfd2ff;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --err: #dc2626;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html,
-    body {
-      min-height: 100%;
-      width: 100%;
-      overflow-x: hidden;
-      background: radial-gradient(circle at top center, #291154 0%, var(--bg-deep) 68%);
-      color: var(--text-main);
+      font-family: "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
     }
 
     body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2) 70%);
+      color: var(--txt);
       display: flex;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
 
-    .app-container {
+    .wrap {
       width: 100%;
-      max-width: 480px;
+      max-width: 470px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding-bottom: 34px;
+      gap: 12px;
+      padding-bottom: 32px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* =====================================================================
-       TOP HEADER BAR
-       ===================================================================== */
-    .top-bar {
+    .box {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: rgba(26, 13, 51, 0.95);
-      border: 1.5px solid var(--border-violet);
-      border-radius: 16px;
-      padding: 11px 14px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      gap: 8px;
     }
 
-    .brand-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--gold);
-      line-height: 1.25;
-    }
-
-    .brand-subtitle {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .day-badge {
-      background: rgba(245, 185, 33, 0.16);
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* =====================================================================
-       WELCOME CARD & CIRCULAR BSEB LOGO (5-TAP ADMIN GATE)
-       ===================================================================== */
-    .welcome-card {
-      background: linear-gradient(155deg, #241247 0%, #140829 100%);
-      border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 22px 18px;
-      text-align: center;
-      box-shadow: var(--shadow-main), inset 0 0 24px rgba(245, 185, 33, 0.1);
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.12s ease;
-    }
-
-    .welcome-card:active {
-      transform: scale(0.99);
-    }
-
-    .bseb-logo-circle {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 12px auto;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
-      box-shadow: 0 0 22px rgba(245, 185, 33, 0.42);
-      position: relative;
-      overflow: hidden;
-      background-color: #8b0000;
-    }
-
-    .bseb-logo-circle svg.bseb-svg {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .bseb-logo-circle img.bseb-photo {
-      position: absolute;
-      inset: 3px;
-      width: calc(100% - 6px);
-      height: calc(100% - 6px);
-      border-radius: 50%;
-      object-fit: cover;
-      display: none;
-      background: #ffffff;
-    }
-
-    .bseb-logo-circle img.bseb-photo.visible {
-      display: block;
-    }
-
-    .welcome-heading {
-      font-size: 25px;
+    .title {
+      font-size: 16px;
       font-weight: 900;
       color: var(--gold);
-      margin-bottom: 6px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
-    .welcome-text {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 12px;
+    .muted {
+      font-size: 11.5px;
+      color: var(--muted);
     }
 
-    .schedule-chips {
+    .badge {
+      background: rgba(245, 197, 66, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .hero {
+      background: linear-gradient(160deg, var(--card2), #110624);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .hero-h {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    .days {
       display: flex;
       justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 11px;
+      margin: 10px 0;
     }
 
-    .schedule-chip {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(245, 185, 33, 0.45);
-      color: var(--gold-light);
-      font-size: 11.5px;
-      font-weight: 700;
+    .day {
       padding: 4px 10px;
-      border-radius: 9px;
-    }
-
-    .schedule-chip.today-active {
-      background: var(--gold);
-      color: #16092c;
-      border-color: var(--gold-light);
-    }
-
-    .status-box {
-      font-size: 12px;
-      color: #f3e8ff;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px dashed rgba(245, 185, 33, 0.45);
-      border-radius: 11px;
-      padding: 8px 10px;
-      line-height: 1.45;
-    }
-
-    .tap-counter-badge {
-      margin-top: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--gold-light);
-    }
-
-    /* =====================================================================
-       ACTION BUTTONS
-       ===================================================================== */
-    .button-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .main-btn {
-      width: 100%;
-      border: none;
-      border-radius: 16px;
-      padding: 15px 16px;
-      font-size: 15.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-decoration: none;
-      transition: transform 0.12s ease;
-      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.38);
-    }
-
-    .main-btn:active {
-      transform: scale(0.985);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #190833;
-      border: 1px solid #fff2bd;
-    }
-
-    .btn-violet {
-      background: linear-gradient(135deg, #391970, #241247);
-      color: #ffffff;
-      border: 1px solid var(--border-violet);
-    }
-
-    .btn-instagram {
-      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-      color: #ffffff;
-    }
-
-    .btn-telegram {
-      background: linear-gradient(135deg, #1d9bf0, #0d6efd);
-      color: #ffffff;
-    }
-
-    .btn-install {
-      background: linear-gradient(135deg, var(--green), var(--green-dark));
-      color: #ffffff;
-      border: 1px solid #4ade80;
-    }
-
-    .btn-subtext {
-      display: block;
+      border-radius: 8px;
       font-size: 11px;
-      font-weight: 600;
-      opacity: 0.92;
-      margin-top: 2px;
-    }
-
-    /* =====================================================================
-       CARDS, FORMS, MODALS & QUIZ UI
-       ===================================================================== */
-    .surface-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-violet);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: var(--shadow-main);
-    }
-
-    .card-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 17.5px;
       font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      color: var(--gold2);
     }
 
-    .pill-btn {
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .form-field {
-      margin-bottom: 13px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-    }
-
-    .form-control {
-      width: 100%;
-      background: #100622;
-      border: 1.5px solid var(--border-violet);
-      border-radius: 12px;
-      padding: 11px 13px;
-      color: #ffffff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .form-control:focus {
-      border-color: var(--gold);
-    }
-
-    .class-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .class-choice {
-      background: #120627;
-      border: 2px solid var(--border-violet);
-      border-radius: 14px;
-      padding: 12px 10px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .class-choice.selected {
-      border-color: var(--gold);
-      background: rgba(245, 185, 33, 0.16);
-      color: var(--gold-light);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 2, 14, 0.8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 500;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 400px;
-      background: var(--bg-card-alt);
-      border: 2px solid var(--gold);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75);
-    }
-
-    .pin-keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .pin-key {
-      background: #14082a;
-      border: 1px solid var(--border-violet);
-      color: #ffffff;
-      border-radius: 11px;
-      padding: 11px 0;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .pin-key:active {
+    .day.now {
       background: var(--gold);
-      color: #16092c;
+      color: #15072b;
     }
 
-    .error-text {
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
       margin-top: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #fca5a5;
-      min-height: 18px;
     }
 
-    /* Sticky Quiz Header & Question UI */
-    .sticky-quiz-header {
-      background: var(--bg-card-alt);
-      border: 1.5px solid var(--gold);
-      border-radius: 16px;
-      padding: 11px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      position: sticky;
-      top: 8px;
-      z-index: 40;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    .mini-bseb-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      overflow: hidden;
-      position: relative;
-      background: #8b0000;
-      flex-shrink: 0;
-    }
-
-    .mini-bseb-circle svg.bseb-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .mini-bseb-circle img.bseb-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-      background: #ffffff;
-    }
-
-    .mini-bseb-circle img.bseb-photo.visible {
-      display: block;
-    }
-
-    .timer-pill {
-      background: #100521;
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      font-size: 13.5px;
-      font-weight: 900;
-      padding: 6px 10px;
+    .slot {
+      background: #0d041d;
+      border: 1px solid var(--line);
       border-radius: 10px;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
+      padding: 6px 3px;
+      font-size: 10px;
+      text-align: center;
+      color: #fff;
     }
 
-    .question-top-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 10px;
+    .slot.sel {
+      border-color: var(--gold);
+      background: rgba(245, 197, 66, 0.2);
     }
 
-    .question-prompt {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.55;
-      color: #ffffff;
-      margin-bottom: 14px;
-    }
-
-    .options-stack {
+    .col {
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    .option-btn {
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
       width: 100%;
-      text-align: left;
-      background: #120726;
-      border: 1.5px solid var(--border-violet);
-      color: #f5edff;
+      border: none;
       border-radius: 12px;
-      padding: 12px 13px;
+      padding: 12px 14px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      text-decoration: none;
     }
 
-    .option-btn.selected {
-      background: rgba(245, 185, 33, 0.22);
-      border-color: var(--gold);
-      color: var(--gold-light);
-      font-weight: 800;
+    .btn:active {
+      transform: scale(0.985);
     }
 
-    .option-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      display: inline-flex;
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      color: #15072b;
+    }
+
+    .btn-dark {
+      background: var(--card2);
+      color: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .btn-err {
+      background: var(--err);
+      color: #fff;
+    }
+
+    .lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold2);
+      margin-top: 8px;
+    }
+
+    .inp {
+      width: 100%;
+      background: #0d041d;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 13.5px;
+      margin-top: 4px;
+    }
+
+    .prize-box {
+      background: rgba(245, 197, 66, 0.14);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 11px;
+      margin-top: 8px;
+    }
+
+    .qr-panel {
+      text-align: center;
+      margin-top: 12px;
+      background: #130729;
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .qr-box {
+      width: 186px;
+      height: 186px;
+      margin: 8px auto;
+      background: #ffffff;
+      border: 4px solid var(--gold2);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      flex-shrink: 0;
     }
 
-    .option-btn.selected .option-badge {
-      background: var(--gold);
-      color: #16092c;
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .quiz-nav-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .palette-drawer {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      max-height: 190px;
-      overflow-y: auto;
-      padding: 8px;
-      background: #0e041f;
-      border: 1px solid var(--border-violet);
+    .msg-warn {
+      background: rgba(217, 119, 6, 0.22);
+      border: 1.5px solid #f59e0b;
+      color: #fde68a;
       border-radius: 12px;
+      padding: 11px;
+      font-size: 12.5px;
+      line-height: 1.5;
       margin-top: 10px;
     }
 
-    .palette-num-btn {
-      border: none;
-      padding: 6px 0;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 800;
-      text-align: center;
-      background: #241247;
-      color: var(--text-muted);
-      cursor: pointer;
+    .msg-ok {
+      background: rgba(22, 163, 74, 0.22);
+      border: 1.5px solid #4ade80;
+      color: #bbf7d0;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-top: 10px;
     }
 
-    .palette-num-btn.answered {
-      background: var(--green);
-      color: #ffffff;
+    .dev-item {
+      background: #0d041d;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 8px;
     }
 
-    .palette-num-btn.current {
-      outline: 2px solid var(--gold);
+    .dev-item.done {
+      border-color: #4ade80;
+      background: rgba(22, 163, 74, 0.14);
     }
 
-    .toast-msg {
+    .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: #241247;
+      background: var(--card2);
       border: 1.5px solid var(--gold);
-      color: var(--gold-light);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 600;
+      color: var(--gold2);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 999;
       max-width: 92%;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-top: 4px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell app-container">
-    <!-- Top Bar -->
-    <header class="top-bar">
+  <div class="wrap">
+    <!-- Top Header -->
+    <div class="box top">
       <div>
-        <div class="brand-title">अभी सरकार • BSEB पोर्टल</div>
-        <div class="brand-subtitle">निर्माता: प्रीतम सिंह | कक्षा 10वीं व 12वीं</div>
+        <div class="title">अभी सरकार • BSEB पोर्टल</div>
+        <div class="muted">निर्माता: प्रीतम सिंह • 10वीं व 12वीं</div>
       </div>
-      <span class="day-badge" id="currentDayBadge">मंगलवार</span>
-    </header>
+      <div style="text-align:right;">
+        <div class="badge" id="dayBadge">आज</div>
+        <div class="muted" id="devBadge" style="margin-top:3px;">DEV-0000</div>
+      </div>
+    </div>
 
-    <!-- HOME SCREEN -->
-    <main id="homeScreen">
-      <!-- Welcome Card with 5-Tap Admin Trigger -->
-      <section class="welcome-card" id="welcomeCard" role="button" tabindex="0" aria-label="स्वागत कार्ड">
-        <div class="bseb-logo-circle">
-          <svg class="bseb-svg" viewBox="0 0 200 200" aria-hidden="true">
-            <circle cx="100" cy="100" r="96" fill="#8b0000" stroke="#ffd86b" stroke-width="5" />
-            <circle cx="100" cy="100" r="76" fill="#6b0000" stroke="#f5b921" stroke-width="2" stroke-dasharray="4 3" />
-            <text x="100" y="38" text-anchor="middle" fill="#ffd86b" font-size="11.5" font-weight="800">बिहार विद्यालय परीक्षा समिति</text>
-            <circle cx="100" cy="100" r="42" fill="#990000" stroke="#ffd86b" stroke-width="2.5" />
-            <text x="100" y="96" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">BSEB</text>
-            <text x="100" y="114" text-anchor="middle" fill="#ffd86b" font-size="10" font-weight="800">PATNA • BIHAR</text>
-            <text x="100" y="168" text-anchor="middle" fill="#ffd86b" font-size="11" font-weight="800">अग्रतः सकलं शास्त्रं</text>
-          </svg>
-          <img class="bseb-photo" id="homeBsebPhoto" src="logo.jpg" alt="BSEB Logo" />
+    <!-- Quick Demo Buttons -->
+    <div class="box" style="padding:10px 12px;">
+      <div class="muted" style="color:var(--gold2);font-weight:800;margin-bottom:6px;">⚡ तुरंत डेमो खोलें:</div>
+      <div class="grid2" style="grid-template-columns:1fr 1fr 1fr;gap:6px;">
+        <button type="button" class="btn btn-gold" style="padding:8px;font-size:12px;justify-content:center;" id="demo10Btn">डेमो 10वीं</button>
+        <button type="button" class="btn btn-gold" style="padding:8px;font-size:12px;justify-content:center;" id="demo12Btn">डेमो 12वीं</button>
+        <button type="button" class="btn btn-dark" style="padding:8px;font-size:12px;justify-content:center;" id="demoAdminBtn">एडमिन (9135)</button>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="homeScreen">
+      <div class="hero" id="fiveTapCard">
+        <svg width="72" height="72" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="#8b0000" stroke="#ffd86b" stroke-width="5" />
+          <text x="60" y="56" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="900">BSEB</text>
+          <text x="60" y="76" text-anchor="middle" fill="#ffd86b" font-size="11" font-weight="800">BIHAR BOARD</text>
+        </svg>
+        <div class="hero-h">स्वागत है</div>
+        <div class="muted" style="margin-top:4px;">बुधवार, शुक्रवार और रविवार • 5 टाइम स्लॉट्स</div>
+
+        <div class="days">
+          <span class="day" data-d="3">बुधवार</span>
+          <span class="day" data-d="5">शुक्रवार</span>
+          <span class="day" data-d="0">रविवार</span>
         </div>
 
-        <h1 class="welcome-heading">स्वागत है</h1>
-        <p class="welcome-text">
-          बिहार विद्यालय परीक्षा समिति (BSEB) कक्षा 10वीं एवं 12वीं लाइव टेस्ट व प्रैक्टिस पोर्टल
-        </p>
+        <div class="slots" id="homeSlots"></div>
+        <div class="muted" id="tapStatus" style="color:var(--gold2);font-weight:800;margin-top:8px;"></div>
+      </div>
 
-        <div class="schedule-chips" id="scheduleChipsRow">
-          <span class="schedule-chip" data-day="0">रविवार</span>
-          <span class="schedule-chip" data-day="3">बुधवार</span>
-          <span class="schedule-chip" data-day="5">शुक्रवार</span>
-        </div>
-
-        <div class="status-box" id="liveStatusBanner">
-          लाइव टेस्ट: रविवार, बुधवार, शुक्रवार • 180 मिनट (3 घंटे) • 250 / 300 / 350 प्रश्न
-        </div>
-        <div class="tap-counter-badge hidden" id="tapCounterDisplay"></div>
-      </section>
-
-      <!-- Action Buttons -->
-      <section class="button-stack" style="margin-top: 14px;">
-        <button type="button" class="main-btn btn-gold" id="openLiveTestBtn">
-          <div>
-            <div>🏆 लाइव टेस्ट (Live Test)</div>
-            <span class="btn-subtext">रविवार, बुधवार, शुक्रवार • कक्षा 10वीं व 12वीं</span>
-          </div>
+      <div class="col" style="margin-top:12px;">
+        <button type="button" class="btn btn-gold" id="joinTourBtn">
+          <span>🏆 जॉइन टूर्नामेंट लाइव टेस्ट</span>
           <span>➔</span>
         </button>
-
-        <button type="button" class="main-btn btn-violet" id="startFreePracticeBtn">
-          <div>
-            <div>📘 फ़्री प्रैक्टिस टेस्ट (Free Test)</div>
-            <span class="btn-subtext">तुरंत प्रैक्टिस शुरू करें • 10th व 12th स्विचर</span>
-          </div>
+        <button type="button" class="btn btn-dark" id="freeTestBtn">
+          <span>📘 फ़्री टेस्ट (10वीं व 12वीं)</span>
           <span>➔</span>
         </button>
-
-        <a class="main-btn btn-instagram" href="https://instagram.com/pritam_here_10" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div>📸 Instagram (@pritam_here_10)</div>
-            <span class="btn-subtext">अपडेट, नोट्स और घोषणाएं</span>
-          </div>
+        <a class="btn btn-dark" href="https://instagram.com/pritam_here_10" target="_blank" rel="noopener noreferrer">
+          <span>📸 Instagram (@pritam_here_10)</span>
           <span>↗</span>
         </a>
-
-        <a class="main-btn btn-telegram" href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div>✈️ Telegram (@ABHI_SARKAR)</div>
-            <span class="btn-subtext">लाइव सेशन कोड और PDF</span>
-          </div>
+        <a class="btn btn-dark" href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener noreferrer">
+          <span>✈️ Telegram (@ABHI_SARKAR)</span>
           <span>↗</span>
         </a>
+        <a class="btn btn-ok" href="https://wa.me/919631639997" target="_blank" rel="noopener noreferrer">
+          <span>💬 WhatsApp (9631639997)</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
 
-        <button type="button" class="main-btn btn-install" id="installPwaBtn">
-          <div>
-            <div>📲 ऐप इंस्टॉल करें (Install App)</div>
-            <span class="btn-subtext">होम स्क्रीन पर ऐप जोड़ने की सुविधा</span>
-          </div>
-          <span>⬇</span>
+    <!-- TOURNAMENT / PAYMENT -->
+    <div id="tourScreen" class="box hidden">
+      <div class="top" style="margin-bottom:6px;">
+        <div class="title">🏆 जॉइन टूर्नामेंट लाइव टेस्ट</div>
+        <button type="button" class="btn btn-dark" style="width:auto;padding:6px 10px;font-size:12px;" id="backFromTourBtn">✕ वापस</button>
+      </div>
+
+      <div class="prize-box">
+        <div style="font-size:13px;font-weight:900;color:var(--gold2);">🏆 विजेता प्राइस व एंट्री फ़ीस</div>
+        <div style="font-size:13px;font-weight:800;color:#86efac;margin-top:4px;" id="prizeLine">1st: ₹50 • 2nd: ₹40 • 3rd: ₹20</div>
+        <div style="font-size:13px;font-weight:800;color:#fff;margin-top:2px;" id="feeLine">आपकी एंट्री फ़ीस: ₹10</div>
+      </div>
+
+      <label class="lbl">कक्षा चुनें:</label>
+      <div class="grid2" style="margin-top:4px;">
+        <button type="button" class="btn btn-gold" style="padding:9px;font-size:12.5px;justify-content:center;" id="cls10Btn">कक्षा 10वीं</button>
+        <button type="button" class="btn btn-dark" style="padding:9px;font-size:12.5px;justify-content:center;" id="cls12Btn">कक्षा 12वीं</button>
+      </div>
+
+      <label class="lbl">टाइम स्लॉट चुनें:</label>
+      <div class="slots" id="paySlots"></div>
+
+      <div class="qr-panel">
+        <div style="font-size:13px;font-weight:900;color:var(--gold2);" id="qrTitle">9:00 AM • एंट्री फ़ीस: ₹10</div>
+        <div class="muted" style="color:#fff;font-weight:700;margin-top:3px;">UPI ID: 9135382402@ibl (Pritam Singh)</div>
+        <div class="qr-box" id="qrHolder"></div>
+        <div class="muted" style="color:var(--gold2);font-weight:700;">स्कैन करके पेमेंट करें</div>
+      </div>
+
+      <label class="lbl" for="nameInp">छात्र का नाम:</label>
+      <input type="text" id="nameInp" class="inp" placeholder="अपना नाम लिखें" />
+
+      <label class="lbl" for="utrInp">UTR नंबर (12 अंक — अपना UTR नंबर सही-सही डालिएगा, उससे मैच होना चाहिए):</label>
+      <input type="text" id="utrInp" class="inp" placeholder="अपना 12 अंकों का UTR नंबर सही-सही डालें" />
+      <div class="muted" style="color:var(--gold2);font-weight:700;margin-top:4px;">
+        ⚠️ अपना UTR नंबर सही-सही डालिएगा, उससे मैच होना चाहिए।
+      </div>
+
+      <div class="col" style="margin-top:10px;">
+        <button type="button" class="btn btn-gold" id="paidSubmitBtn">
+          <span>✅ मैंने पेमेंट कर दिया है</span>
+          <span>➔</span>
         </button>
-      </section>
-
-      <footer class="footer-note">
-        डिवाइस ID: <strong id="deviceIdDisplay">BSEB-INIT</strong><br />
-        © 2026 अभी सरकार • निर्माता: प्रीतम सिंह
-      </footer>
-    </main>
-
-    <!-- LIVE TEST ENTRY SCREEN -->
-    <section id="liveSetupScreen" class="surface-card hidden">
-      <div class="card-header-row">
-        <span>🏆 लाइव टेस्ट प्रवेश (BSEB)</span>
-        <button type="button" class="pill-btn" style="background:#331863;color:#fff;" id="backFromLiveSetupBtn">✕ वापस</button>
-      </div>
-
-      <div class="form-field">
-        <span class="form-label">कक्षा चुनें (Class 10th या 12th):</span>
-        <div class="class-grid">
-          <button type="button" class="class-choice selected" id="chooseClass10Btn" data-cls="10">
-            🎓 कक्षा 10वीं<br /><span style="font-size:11px;font-weight:600;">Matric BSEB</span>
-          </button>
-          <button type="button" class="class-choice" id="chooseClass12Btn" data-cls="12">
-            🔬 कक्षा 12वीं<br /><span style="font-size:11px;font-weight:600;">Inter BSEB</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="form-field">
-        <label class="form-label" for="studentNameInput">छात्र का नाम:</label>
-        <input type="text" id="studentNameInput" class="form-control" placeholder="अपना पूरा नाम लिखें" />
-      </div>
-
-      <div class="form-field">
-        <label class="form-label" for="sessionCodeInput">लाइव सेशन कोड:</label>
-        <input type="text" id="sessionCodeInput" class="form-control" placeholder="कोड दर्ज करें (जैसे: BSEB2026)" />
-      </div>
-
-      <div class="status-box" style="margin-bottom: 12px;" id="liveConfigSummary">
-        प्रश्न: 250 • समय: 180 मिनट • प्रश्न व विकल्प शफ़ल
-      </div>
-
-      <div class="error-text" id="liveSetupErrorText"></div>
-
-      <button type="button" class="main-btn btn-gold" id="launchLiveQuizBtn">
-        <span>🚀 लाइव टेस्ट शुरू करें</span>
-        <span>➔</span>
-      </button>
-    </section>
-
-    <!-- QUIZ SCREEN -->
-    <section id="quizScreen" class="hidden">
-      <div class="sticky-quiz-header">
-        <div style="display:flex;align-items:center;gap:9px;min-width:0;">
-          <div class="mini-bseb-circle">
-            <svg class="bseb-svg" viewBox="0 0 200 200" aria-hidden="true">
-              <circle cx="100" cy="100" r="96" fill="#8b0000" stroke="#ffd86b" stroke-width="6" />
-              <text x="100" y="110" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="900">BSEB</text>
-            </svg>
-            <img class="bseb-photo" id="quizBsebPhoto" src="logo.jpg" alt="BSEB" />
-          </div>
-          <div style="min-width:0;">
-            <div style="font-size:13px;font-weight:800;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="quizHeaderTitle">
-              BSEB टेस्ट
-            </div>
-            <div style="font-size:11.5px;color:var(--text-muted);" id="quizCounterText">
-              प्रश्न 1 / 25
-            </div>
-          </div>
-        </div>
-        <div class="timer-pill" id="quizCountdownText">00:25:00</div>
-      </div>
-
-      <!-- Class Switcher during Free Practice -->
-      <div class="surface-card hidden" id="practiceSwitcherCard" style="margin-top:10px;padding:10px 12px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <span style="font-size:12px;font-weight:700;color:var(--gold-light);">प्रैक्टिस कक्षा:</span>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="pill-btn" id="switchPractice10Btn">10वीं</button>
-            <button type="button" class="pill-btn" id="switchPractice12Btn">12वीं</button>
-            <button type="button" class="pill-btn" id="exitPracticeHomeBtn" style="background:#100622;color:#ffd86b;border:1px solid var(--border-violet);">होम</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="surface-card" style="margin-top:12px;">
-        <div class="question-top-meta">
-          <span id="qSubjectText">विषय</span>
-          <span id="qAnsweredText">हल: 0/0</span>
-        </div>
-        <div class="question-prompt" id="qPromptText">प्रश्न लोड हो रहा है...</div>
-        <div class="options-stack" id="qOptionsContainer"></div>
-
-        <div class="quiz-nav-grid">
-          <button type="button" class="pill-btn" style="background:#2e175b;color:#fff;padding:11px 6px;" id="prevQuestionBtn">⬅ पिछला</button>
-          <button type="button" class="pill-btn" style="background:#3e1f75;color:var(--gold-light);padding:11px 6px;" id="togglePaletteBtn">🔢 पैलेट</button>
-          <button type="button" class="pill-btn" style="background:var(--gold);color:#17092e;padding:11px 6px;" id="nextQuestionBtn">अगला ➔</button>
-        </div>
-
-        <div class="palette-drawer hidden" id="paletteDrawer"></div>
-
-        <button type="button" class="main-btn btn-install" style="margin-top:14px;padding:13px 15px;" id="triggerSubmitModalBtn">
-          <span>✅ टेस्ट सबमिट करें (Submit)</span>
+        <button type="button" class="btn btn-ok" id="enterTestBtn">
+          <span>🚀 लाइव टेस्ट देने जाएं</span>
           <span>➔</span>
         </button>
       </div>
-    </section>
 
-    <!-- SCORECARD SCREEN -->
-    <section id="resultScreen" class="surface-card hidden">
-      <div class="card-header-row">
-        <span>📊 परीक्षा परिणाम (Scorecard)</span>
+      <div id="statusMsgBox" class="msg-warn">
+        ⏳ <strong>अभी आपका पेमेंट पेंडिंग में है। थोड़ा देर इंतजार कीजिए, आपको रूम आईडी और कोड सब मिल जाएगा।</strong>
       </div>
-      <div style="text-align:center;padding:8px 0 14px 0;">
-        <div style="font-size:13.5px;color:var(--text-muted);" id="scoreStudentInfo">विद्यार्थी</div>
-        <div style="font-size:34px;font-weight:900;color:var(--gold);margin:6px 0;" id="scoreMainValue">0 / 0</div>
-        <div style="font-size:13.5px;font-weight:800;color:#86efac;" id="scoreAccuracyValue">सटीकता: 0%</div>
-      </div>
-      <div class="status-box" style="margin-bottom:14px;font-size:13px;" id="scoreBreakdownBox"></div>
-      <button type="button" class="main-btn btn-gold" id="returnHomeBtn">
-        <span>🏠 मुख्य पेज पर वापस जाएं</span>
-        <span>➔</span>
-      </button>
-    </section>
+    </div>
 
-    <!-- ADMIN CONTROL PANEL SCREEN -->
-    <section id="adminScreen" class="surface-card hidden">
-      <div class="card-header-row">
-        <span>🔐 एडमिन कंट्रोल पैनल</span>
-        <button type="button" class="pill-btn" style="background:#331863;color:#fff;" id="closeAdminScreenBtn">✕ बंद</button>
+    <!-- ADMIN -->
+    <div id="adminScreen" class="box hidden">
+      <div class="top" style="margin-bottom:8px;">
+        <div class="title">🔐 एडमिन पैनल (PIN: 9135)</div>
+        <button type="button" class="btn btn-dark" style="width:auto;padding:6px 10px;font-size:12px;" id="closeAdminBtn">✕ बंद</button>
       </div>
 
-      <div class="form-field">
-        <label class="form-label" for="adminQuestionCountSelect">लाइव टेस्ट प्रश्नों की संख्या:</label>
-        <select id="adminQuestionCountSelect" class="form-control">
-          <option value="250">250 प्रश्न</option>
-          <option value="300">300 प्रश्न</option>
-          <option value="350">350 प्रश्न</option>
-        </select>
+      <div class="muted">डिवाइस: <strong id="admDevLabel" style="color:var(--gold2);">DEV-0000</strong> • UPI: <strong>9135382402@ibl</strong></div>
+
+      <label class="lbl">पेमेंट करने वाले डिवाइस (उसी डिवाइस पर कन्फ़र्म करें):</label>
+      <div id="admDevList"></div>
+
+      <label class="lbl">हर स्लॉट की एंट्री फ़ीस (₹):</label>
+      <div class="grid2" style="margin-top:4px;">
+        <div><span class="muted">9:00 AM (₹)</span><input type="number" id="f09" class="inp" /></div>
+        <div><span class="muted">12:00 PM (₹)</span><input type="number" id="f12" class="inp" /></div>
+        <div><span class="muted">3:00 PM (₹)</span><input type="number" id="f15" class="inp" /></div>
+        <div><span class="muted">6:00 PM (₹)</span><input type="number" id="f18" class="inp" /></div>
+        <div><span class="muted">9:00 PM (₹)</span><input type="number" id="f21" class="inp" /></div>
+        <div><span class="muted">सेशन कोड</span><input type="text" id="admCodeInp" class="inp" /></div>
       </div>
 
-      <div class="form-field">
-        <label class="form-label" for="adminDurationMinutesInput">लाइव टेस्ट अवधि (मिनट — डिफ़ॉल्ट 180):</label>
-        <input type="number" id="adminDurationMinutesInput" class="form-control" min="5" max="360" />
-      </div>
-
-      <div class="form-field">
-        <label class="form-label" for="adminSessionCodeInput">सेशन कोड (डिफ़ॉल्ट BSEB2026):</label>
-        <input type="text" id="adminSessionCodeInput" class="form-control" />
-      </div>
-
-      <div class="form-field">
-        <label class="form-label" for="adminDemoOverrideSelect">डेमो ओवरराइड (किसी भी दिन लाइव टेस्ट):</label>
-        <select id="adminDemoOverrideSelect" class="form-control">
-          <option value="false">बंद (सिर्फ़ रवि, बुध, शुक्र)</option>
-          <option value="true">चालू (किसी भी दिन लाइव टेस्ट चलाएं)</option>
-        </select>
-      </div>
-
-      <div class="form-field">
-        <label class="form-label" for="adminDeviceLockSelect">डिवाइस सेशन लॉक:</label>
-        <select id="adminDeviceLockSelect" class="form-control">
-          <option value="true">चालू (एक डिवाइस पर एक अटेम्प्ट)</option>
-          <option value="false">बंद (दोबारा अटेम्प्ट की अनुमति)</option>
-        </select>
-      </div>
-
-      <div class="button-stack">
-        <button type="button" class="main-btn btn-install" style="padding:13px 15px;" id="saveAdminConfigBtn">
-          <span>💾 सेटिंग्स सेव करें</span>
+      <div class="col" style="margin-top:12px;">
+        <button type="button" class="btn btn-gold" id="saveFeesBtn">
+          <span>💾 फ़ीस व कोड सेव करें</span>
           <span>✓</span>
         </button>
-        <button type="button" class="main-btn btn-violet" style="padding:12px 15px;" id="resetDeviceLockBtn">
-          <span>🔄 डिवाइस लॉक रीसेट करें</span>
+        <button type="button" class="btn btn-dark" id="resetAllBtn">
+          <span>🔄 पेंडिंग रीसेट करें</span>
           <span>↺</span>
         </button>
       </div>
-    </section>
-  </div>
+    </div>
 
-  <!-- ON-SCREEN ADMIN PIN MODAL (PIN: 9135) -->
-  <div class="modal-backdrop hidden" id="pinModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalHeading">
-    <div class="modal-box">
-      <div class="card-header-row" style="margin-bottom:8px;">
-        <span id="pinModalHeading">🔐 एडमिन PIN दर्ज करें</span>
-        <button type="button" class="pill-btn" style="background:#2f175c;color:#fff;" id="closePinModalBtn">✕</button>
-      </div>
-      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">
-        एडमिन पैनल खोलने के लिए PIN (9135) डालें:
-      </p>
-      <input type="password" id="adminPinInput" class="form-control" maxlength="6" inputmode="numeric" placeholder="PIN दर्ज करें" />
-      <div class="error-text" id="pinErrorText"></div>
-
-      <div class="pin-keypad" id="pinKeypadGrid">
-        <button type="button" class="pin-key" data-digit="1">1</button>
-        <button type="button" class="pin-key" data-digit="2">2</button>
-        <button type="button" class="pin-key" data-digit="3">3</button>
-        <button type="button" class="pin-key" data-digit="4">4</button>
-        <button type="button" class="pin-key" data-digit="5">5</button>
-        <button type="button" class="pin-key" data-digit="6">6</button>
-        <button type="button" class="pin-key" data-digit="7">7</button>
-        <button type="button" class="pin-key" data-digit="8">8</button>
-        <button type="button" class="pin-key" data-digit="9">9</button>
-        <button type="button" class="pin-key" data-digit="clear">CLR</button>
-        <button type="button" class="pin-key" data-digit="0">0</button>
-        <button type="button" class="pin-key" data-digit="del">⌫</button>
+    <!-- QUIZ -->
+    <div id="quizScreen" class="box hidden">
+      <div class="top" style="margin-bottom:10px;">
+        <div>
+          <div class="title" id="qTitle">टेस्ट</div>
+          <div class="muted" id="qCountTxt">प्रश्न 1 / 5</div>
+        </div>
+        <div class="badge" id="qScoreTxt">अंक: 0</div>
       </div>
 
-      <button type="button" class="main-btn btn-gold" style="margin-top:12px;padding:12px 14px;" id="verifyPinBtn">
-        <span>एडमिन पैनल खोलें</span>
-        <span>➔</span>
-      </button>
+      <div style="font-size:15px;font-weight:800;line-height:1.5;margin-bottom:10px;" id="qBody">प्रश्न</div>
+      <div class="col" id="qOpts"></div>
+
+      <div class="grid2" style="margin-top:12px;">
+        <button type="button" class="btn btn-dark" style="justify-content:center;" id="qPrevBtn">⬅ पिछला</button>
+        <button type="button" class="btn btn-gold" style="justify-content:center;" id="qNextBtn">अगला ➔</button>
+      </div>
+      <button type="button" class="btn btn-err" style="margin-top:8px;justify-content:center;" id="qEndBtn">टेस्ट समाप्त करें</button>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultScreen" class="box hidden" style="text-align:center;">
+      <div class="title" style="font-size:20px;">📊 टेस्ट परिणाम</div>
+      <div style="font-size:28px;font-weight:900;color:var(--gold2);margin:10px 0;" id="resBig">0 / 5</div>
+      <div class="muted" id="resSub" style="margin-bottom:14px;">विवरण</div>
+      <button type="button" class="btn btn-gold" style="justify-content:center;" id="resHomeBtn">🏠 होम पर वापस जाएं</button>
     </div>
   </div>
 
-  <!-- ON-SCREEN SUBMIT CONFIRMATION MODAL -->
-  <div class="modal-backdrop hidden" id="submitConfirmBackdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="card-header-row" style="margin-bottom:8px;">
-        <span>✅ टेस्ट सबमिट करें?</span>
-      </div>
-      <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;margin-bottom:14px;" id="submitConfirmSummary">
-        क्या आप अपना टेस्ट सबमिट करना चाहते हैं?
-      </p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <button type="button" class="pill-btn" style="background:#2d1657;color:#fff;padding:11px;" id="cancelSubmitConfirmBtn">नहीं, जारी रखें</button>
-        <button type="button" class="pill-btn" style="background:var(--green);color:#fff;padding:11px;" id="confirmSubmitQuizBtn">हाँ, सबमिट करें</button>
+  <!-- PIN MODAL -->
+  <div id="pinBox" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.78);display:flex;align-items:center;justify-content:center;padding:14px;z-index:900;">
+    <div class="box" style="width:100%;max-width:330px;">
+      <div class="title" style="margin-bottom:6px;">🔐 एडमिन PIN (9135)</div>
+      <input type="password" id="pinField" class="inp" maxlength="6" inputmode="numeric" placeholder="9135 लिखें" />
+      <div class="grid2" style="margin-top:10px;">
+        <button type="button" class="btn btn-dark" style="justify-content:center;" id="pinCancelBtn">रद्द</button>
+        <button type="button" class="btn btn-gold" style="justify-content:center;" id="pinOkBtn">खोलें</button>
       </div>
     </div>
   </div>
 
-  <!-- INSTALL INSTRUCTIONS MODAL -->
-  <div class="modal-backdrop hidden" id="installGuideBackdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="card-header-row" style="margin-bottom:8px;">
-        <span>📲 ऐप इंस्टॉल कैसे करें?</span>
-        <button type="button" class="pill-btn" style="background:#2f175c;color:#fff;" id="closeInstallGuideBtn">✕</button>
-      </div>
-      <div style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:14px;">
-        <strong>Android (Chrome):</strong> ऊपर दाईं ओर <strong>⋮ (तीन डॉट)</strong> पर टैप करें और <strong>"Install app"</strong> या <strong>"Add to Home screen"</strong> चुनें।<br />
-        <strong>iPhone (Safari):</strong> नीचे <strong>Share</strong> आइकन पर टैप करें और <strong>"Add to Home Screen"</strong> चुनें।
-      </div>
-      <button type="button" class="main-btn btn-install" style="padding:12px 14px;" id="okInstallGuideBtn">
-        <span>ठीक है</span>
-        <span>✓</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- TOAST MESSAGE -->
-  <div class="toast-msg hidden" id="toastMessage"></div>
+  <div id="toast" class="toast hidden"></div>
 
   <script>
     (function () {
-      "use strict";
+      const UPI_ID = "9135382402@ibl";
+      const PIN = "9135";
+      const DAYS = ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
 
-      /* =====================================================================
-         1. CONFIGURATION & STORAGE STATE
-         ===================================================================== */
-      const ADMIN_PIN = "9135";
-      const LIVE_DAYS = [0, 3, 5]; // Sunday (0), Wednesday (3), Friday (5)
-      const DAY_NAMES = ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
-
-      const STORAGE_KEYS = {
-        DEVICE_ID: "bseb_portal_device_id_v2",
-        CONFIG: "bseb_portal_admin_config_v2"
-      };
-
-      const DEFAULT_CONFIG = {
-        questionCount: 250,
-        durationMinutes: 180,
-        sessionCode: "BSEB2026",
-        demoOverride: false,
-        deviceLock: true
-      };
-
-      function readStorage(key) {
-        try {
-          return window.localStorage.getItem(key);
-        } catch (e) {
-          return null;
-        }
-      }
-
-      function writeStorage(key, val) {
-        try {
-          window.localStorage.setItem(key, val);
-        } catch (e) {
-          // Storage unavailable
-        }
-      }
-
-      function removeStorage(key) {
-        try {
-          window.localStorage.removeItem(key);
-        } catch (e) {
-          // Storage unavailable
-        }
-      }
-
-      function getDeviceId() {
-        let existing = readStorage(STORAGE_KEYS.DEVICE_ID);
-        if (!existing) {
-          existing = "BSEB-" + Math.random().toString(36).substring(2, 8).toUpperCase();
-          writeStorage(STORAGE_KEYS.DEVICE_ID, existing);
-        }
-        return existing;
-      }
-
-      function getAdminConfig() {
-        const raw = readStorage(STORAGE_KEYS.CONFIG);
-        if (!raw) return Object.assign({}, DEFAULT_CONFIG);
-        try {
-          const parsed = JSON.parse(raw);
-          const qCount = Number(parsed.questionCount);
-          const mins = Number(parsed.durationMinutes);
-          return {
-            questionCount: [250, 300, 350].includes(qCount) ? qCount : 250,
-            durationMinutes: Number.isFinite(mins) && mins >= 5 && mins <= 360 ? Math.round(mins) : 180,
-            sessionCode:
-              typeof parsed.sessionCode === "string" && parsed.sessionCode.trim().length > 0
-                ? parsed.sessionCode.trim().toUpperCase()
-                : "BSEB2026",
-            demoOverride: Boolean(parsed.demoOverride),
-            deviceLock: parsed.deviceLock !== false
-          };
-        } catch (e) {
-          return Object.assign({}, DEFAULT_CONFIG);
-        }
-      }
-
-      function saveAdminConfig(cfg) {
-        writeStorage(STORAGE_KEYS.CONFIG, JSON.stringify(cfg));
-      }
-
-      /* =====================================================================
-         2. LOGO IMAGE & DYNAMIC PWA MANIFEST + SERVICE WORKER
-         ===================================================================== */
-      function initLogoFallbackBehavior() {
-        const imgs = [
-          document.getElementById("homeBsebPhoto"),
-          document.getElementById("quizBsebPhoto")
-        ];
-        imgs.forEach((img) => {
-          if (!img) return;
-          img.onload = function () {
-            if (this.naturalWidth > 0) {
-              this.classList.add("visible");
-            }
-          };
-          img.onerror = function () {
-            this.classList.remove("visible");
-          };
-          if (img.complete && img.naturalWidth > 0) {
-            img.classList.add("visible");
-          }
-        });
-      }
-
-      let deferredInstallEvent = null;
-
-      function initPwaSetup() {
-        try {
-          const manifestData = {
-            name: "अभी सरकार • BSEB पोर्टल",
-            short_name: "BSEB पोर्टल",
-            start_url: "./",
-            display: "standalone",
-            background_color: "#0d061a",
-            theme_color: "#140928",
-            icons: [
-              {
-                src: "logo.jpg",
-                sizes: "192x192",
-                type: "image/jpeg"
-              }
-            ]
-          };
-          const manifestLink = document.getElementById("dynamic-manifest-link");
-          if (manifestLink) {
-            manifestLink.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestData));
-          }
-        } catch (e) {
-          // Ignore manifest error
-        }
-
-        if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
-          try {
-            const swScript =
-              "self.addEventListener('install', function(e) { self.skipWaiting(); });" +
-              "self.addEventListener('activate', function(e) { e.waitUntil(self.clients.claim()); });" +
-              "self.addEventListener('fetch', function(e) { e.respondWith(fetch(e.request).catch(function() { return caches.match(e.request); })); });";
-            const swBlob = new Blob([swScript], { type: "application/javascript" });
-            const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).catch(function () {});
-          } catch (e) {
-            // Ignore service worker registration error
-          }
-        }
-      }
-
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredInstallEvent = e;
-      });
-
-      function handleInstallButtonClick() {
-        if (deferredInstallEvent && typeof deferredInstallEvent.prompt === "function") {
-          deferredInstallEvent.prompt();
-          deferredInstallEvent.userChoice
-            .then(() => {
-              deferredInstallEvent = null;
-            })
-            .catch(() => {
-              deferredInstallEvent = null;
-            });
-          return;
-        }
-        document.getElementById("installGuideBackdrop").classList.remove("hidden");
-      }
-
-      /* =====================================================================
-         3. CLASS 10th & 12th BIHAR BOARD QUESTION BANKS + FISHER-YATES SHUFFLE
-         ===================================================================== */
-      const BSEB_10TH_BANK = [
-        { sub: "विज्ञान (भौतिकी)", q: "प्रकाश के परावर्तन के कितने नियम हैं?", opts: ["दो", "एक", "तीन", "चार"], ans: 0 },
-        { sub: "विज्ञान (भौतिकी)", q: "अवतल दर्पण की फोकस दूरी (f) और वक्रता त्रिज्या (R) में क्या संबंध है?", opts: ["f = R / 2", "f = 2R", "f = R", "f = 3R / 2"], ans: 0 },
-        { sub: "विज्ञान (भौतिकी)", q: "दाढ़ी बनाने में किस दर्पण का उपयोग किया जाता है?", opts: ["अवतल दर्पण", "उत्तल दर्पण", "समतल दर्पण", "इनमें से कोई नहीं"], ans: 0 },
-        { sub: "विज्ञान (भौतिकी)", q: "विद्युत धारा का SI मात्रक क्या होता है?", opts: ["ऐम्पियर (A)", "वोल्ट (V)", "ओम (Ω)", "वाट (W)"], ans: 0 },
-        { sub: "विज्ञान (भौतिकी)", q: "लेंस की क्षमता का SI मात्रक क्या है?", opts: ["डायोप्टर (D)", "जूल (J)", "वाट (W)", "कैंडेला (cd)"], ans: 0 },
-        { sub: "विज्ञान (भौतिकी)", q: "सामान्य आँख के लिए स्पष्ट दृष्टि की न्यूनतम दूरी कितनी होती है?", opts: ["25 cm", "10 cm", "50 cm", "अनंत"], ans: 0 },
-        { sub: "विज्ञान (रसायन)", q: "संगमरमर का रासायनिक सूत्र क्या है?", opts: ["CaCO3", "CaO", "Ca(OH)2", "NaHCO3"], ans: 0 },
-        { sub: "विज्ञान (रसायन)", q: "शुद्ध जल का pH मान कितना होता है?", opts: ["7", "5", "8", "14"], ans: 0 },
-        { sub: "विज्ञान (रसायन)", q: "लोहे की परमाणु संख्या कितनी होती है?", opts: ["26", "12", "20", "29"], ans: 0 },
-        { sub: "विज्ञान (रसायन)", q: "अम्लीय वर्षा का pH मान कितना होता है?", opts: ["5.6 से कम", "7.0 से अधिक", "8.5 के बराबर", "10.0 से अधिक"], ans: 0 },
-        { sub: "विज्ञान (जीव विज्ञान)", q: "मनुष्य में वृक्क (Kidney) किस तंत्र का भाग है?", opts: ["उत्सर्जन तंत्र", "श्वसन तंत्र", "पाचन तंत्र", "परिवहन तंत्र"], ans: 0 },
-        { sub: "विज्ञान (जीव विज्ञान)", q: "प्रकाश संश्लेषण में कौन-सी गैस अवशोषित होती है?", opts: ["कार्बन डाइऑक्साइड (CO2)", "नाइट्रोजन (N2)", "मीथेन (CH4)", "सल्फर डाइऑक्साइड"], ans: 0 },
-        { sub: "विज्ञान (जीव विज्ञान)", q: "आयोडीन की कमी से कौन-सा रोग होता है?", opts: ["घेंघा (Goitre)", "रतौंधी", "स्कर्वी", "बेरी-बेरी"], ans: 0 },
-        { sub: "गणित (Maths)", q: "sin²θ + cos²θ का मान किसके बराबर होता है?", opts: ["1", "0", "-1", "2"], ans: 0 },
-        { sub: "गणित (Maths)", q: "वृत्त के केंद्र पर बना कोण कितने डिग्री का होता है?", opts: ["360°", "180°", "90°", "270°"], ans: 0 },
-        { sub: "गणित (Maths)", q: "द्विघात समीकरण ax² + bx + c = 0 के मूलों का योगफल होता है—", opts: ["-b/a", "c/a", "b/a", "-c/a"], ans: 0 },
-        { sub: "सामाजिक विज्ञान", q: "बिहार में संपूर्ण क्रांति का नेतृत्व किसने किया था?", opts: ["जयप्रकाश नारायण", "राजेंद्र प्रसाद", "कर्पूरी ठाकुर", "श्रीकृष्ण सिंह"], ans: 0 },
-        { sub: "सामाजिक विज्ञान", q: "'बिहार का शोक' किस नदी को कहा जाता है?", opts: ["कोसी", "गंगा", "सोन", "गंडक"], ans: 0 },
-        { sub: "सामाजिक विज्ञान", q: "भारत में मतदान की न्यूनतम आयु कितनी है?", opts: ["18 वर्ष", "21 वर्ष", "16 वर्ष", "25 वर्ष"], ans: 0 },
-        { sub: "हिंदी (गोधूलि)", q: "'श्रम विभाजन और जाति प्रथा' के लेखक कौन हैं?", opts: ["भीमराव अंबेडकर", "हजारी प्रसाद द्विवेदी", "रामचंद्र शुक्ल", "गुणाकर मुले"], ans: 0 }
+      const SLOTS = [
+        { id: "09:00", label: "9:00 AM", fee: 10, p1: 50, p2: 40, p3: 20 },
+        { id: "12:00", label: "12:00 PM", fee: 15, p1: 55, p2: 45, p3: 25 },
+        { id: "15:00", label: "3:00 PM", fee: 20, p1: 60, p2: 50, p3: 30 },
+        { id: "18:00", label: "6:00 PM", fee: 25, p1: 65, p2: 55, p3: 35 },
+        { id: "21:00", label: "9:00 PM", fee: 5, p1: 50, p2: 40, p3: 20 }
       ];
 
-      const BSEB_12TH_BANK = [
-        { sub: "भौतिकी (Physics)", q: "विद्युत क्षेत्र की तीव्रता (E) का SI मात्रक क्या है?", opts: ["N/C", "C/N", "V/C", "J/C"], ans: 0 },
-        { sub: "भौतिकी (Physics)", q: "एक फैराडे (1 Faraday) कितने कूलॉम के बराबर होता है?", opts: ["96500 C", "1.6 × 10⁻¹⁹ C", "6.022 × 10²³ C", "3 × 10⁸ C"], ans: 0 },
-        { sub: "भौतिकी (Physics)", q: "प्रकाश वर्ष किस भौतिक राशि का मात्रक है?", opts: ["दूरी", "समय", "प्रकाश की चाल", "ऊर्जा"], ans: 0 },
-        { sub: "भौतिकी (Physics)", q: "NOR गेट के लिए बूलियन व्यंजक क्या है?", opts: ["Y = (A + B)'", "Y = A + B", "Y = A . B", "Y = (A . B)'"], ans: 0 },
-        { sub: "भौतिकी (Physics)", q: "स्व-प्रेरकत्व (Self-Inductance) का SI मात्रक क्या है?", opts: ["हेनरी (H)", "वेबर (Wb)", "टेस्ला (T)", "फैराडे (F)"], ans: 0 },
-        { sub: "भौतिकी (Physics)", q: "हाइड्रोजन स्पेक्ट्रम की कौन-सी श्रेणी दृश्य क्षेत्र में आती है?", opts: ["बामर श्रेणी", "लाइमन श्रेणी", "पाश्चन श्रेणी", "ब्रैकेट श्रेणी"], ans: 0 },
-        { sub: "रसायन (Chemistry)", q: "शुद्ध जल की मोलरता (Molarity) लगभग कितनी होती है?", opts: ["55.56 M", "18.0 M", "1.0 M", "100.0 M"], ans: 0 },
-        { sub: "रसायन (Chemistry)", q: "निम्नलिखित में कौन अक्रिस्टलीय ठोस (Amorphous Solid) है?", opts: ["काँच", "हीरा", "NaCl", "क्वार्ट्ज"], ans: 0 },
-        { sub: "रसायन (Chemistry)", q: "प्रथम कोटि की अभिक्रिया के लिए अर्ध-आयु काल (t½) किस पर निर्भर करता है?", opts: ["वेग स्थिरांक (k) पर", "प्रारंभिक सांद्रण पर", "ताप पर", "दाब पर"], ans: 0 },
-        { sub: "रसायन (Chemistry)", q: "विटामिन C का रासायनिक नाम क्या है?", opts: ["एस्कॉर्बिक अम्ल", "रेटिनॉल", "थायमिन", "कैल्सीफेरॉल"], ans: 0 },
-        { sub: "रसायन (Chemistry)", q: "ऐल्कीन का सामान्य सूत्र क्या होता है?", opts: ["CnH2n", "CnH2n+2", "CnH2n-2", "CnH2n+1OH"], ans: 0 },
-        { sub: "जीव विज्ञान (Biology)", q: "DNA के द्वि-कुंडलिनी (Double Helix) मॉडल किसने दिया था?", opts: ["वाटसन एवं क्रिक", "मेंडल", "डार्विन", "लैमार्क"], ans: 0 },
-        { sub: "जीव विज्ञान (Biology)", q: "मनुष्य में गुणसूत्रों (Chromosomes) की कुल संख्या कितनी होती है?", opts: ["46", "44", "48", "23"], ans: 0 },
-        { sub: "जीव विज्ञान (Biology)", q: "आनुवंशिकी (Genetics) का जनक किसे कहा जाता है?", opts: ["ग्रेगर जोहान मेंडल", "थॉमस हंट मॉर्गन", "चार्ल्स डार्विन", "ह्यूगो डी व्रीज"], ans: 0 },
-        { sub: "जीव विज्ञान (Biology)", q: "विश्व पर्यावरण दिवस कब मनाया जाता है?", opts: ["5 जून", "22 अप्रैल", "1 दिसंबर", "11 जुलाई"], ans: 0 },
-        { sub: "गणित (Maths)", q: "∫ cos(x) dx का मान क्या होता है?", opts: ["sin(x) + C", "-sin(x) + C", "cos(x) + C", "-cos(x) + C"], ans: 0 },
-        { sub: "गणित (Maths)", q: "यदि आव्यूह A का क्रम 2 × 3 है, तो A' का क्रम क्या होगा?", opts: ["3 × 2", "2 × 3", "2 × 2", "3 × 3"], ans: 0 },
-        { sub: "हिंदी (दिगंत)", q: "'बातचीत' शीर्षक निबंध के लेखक कौन हैं?", opts: ["बालकृष्ण भट्ट", "चंद्रधर शर्मा गुलेरी", "जयप्रकाश नारायण", "अज्ञेय"], ans: 0 },
-        { sub: "हिंदी (दिगंत)", q: "'उसने कहा था' कहानी किस लेखक की रचना है?", opts: ["चंद्रधर शर्मा गुलेरी", "प्रेमचंद", "फणीश्वरनाथ रेणु", "दिनकर"], ans: 0 },
-        { sub: "हिंदी (दिगंत)", q: "रामधारी सिंह 'दिनकर' को किस रचना पर ज्ञानपीठ पुरस्कार मिला था?", opts: ["उर्वशी", "कुरुक्षेत्र", "रश्मिरथी", "परशुराम की प्रतीक्षा"], ans: 0 }
-      ];
+      const BANK = {
+        "10": [
+          { q: "प्रकाश के परावर्तन के कितने नियम हैं?", o: ["2", "1", "3", "4"], a: 0 },
+          { q: "शुद्ध जल का pH मान कितना होता है?", o: ["7", "0", "14", "5"], a: 0 },
+          { q: "sin²θ + cos²θ का मान कितना है?", o: ["1", "0", "2", "-1"], a: 0 },
+          { q: "बिहार में कुल कितने प्रमंडल हैं?", o: ["9", "7", "10", "12"], a: 0 },
+          { q: "'मंगलम्' पाठ किस ग्रंथ से है?", o: ["उपनिषद्", "रामायण", "महाभारत", "गीता"], a: 0 }
+        ],
+        "12": [
+          { q: "विद्युत आवेश का SI मात्रक क्या है?", o: ["कूलॉम (C)", "वोल्ट (V)", "एम्पियर (A)", "ओम (Ω)"], a: 0 },
+          { q: "DNA की द्विकुंडलित संरचना किसने दी?", o: ["वाटसन एवं क्रिक", "मेंडल", "डार्विन", "रॉबर्ट हुक"], a: 0 },
+          { q: "∫ cos(x) dx का मान क्या है?", o: ["sin(x) + C", "-sin(x) + C", "cos(x) + C", "tan(x) + C"], a: 0 },
+          { q: "BSEB का मुख्यालय कहाँ है?", o: ["पटना", "गया", "भागलपुर", "दरभंगा"], a: 0 },
+          { q: "'बातचीत' निबंध के लेखक कौन हैं?", o: ["बालकृष्ण भट्ट", "प्रेमचन्द", "दिनकर", "अज्ञेय"], a: 0 }
+        ]
+      };
 
-      function fisherYatesShuffle(list) {
-        const arr = list.slice();
-        for (let i = arr.length - 1; i > 0; i -= 1) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const temp = arr[i];
-          arr[i] = arr[j];
-          arr[j] = temp;
-        }
-        return arr;
-      }
-
-      function shuffleQuestionWithAnswerTracking(qObj) {
-        const optionEntries = qObj.opts.map((label, idx) => ({
-          label: label,
-          isCorrect: idx === qObj.ans
-        }));
-        const shuffledEntries = fisherYatesShuffle(optionEntries);
-        const updatedCorrectIndex = shuffledEntries.findIndex((entry) => entry.isCorrect);
-        return {
-          sub: qObj.sub,
-          q: qObj.q,
-          opts: shuffledEntries.map((entry) => entry.label),
-          ans: updatedCorrectIndex >= 0 ? updatedCorrectIndex : 0
-        };
-      }
-
-      function generateShuffledQuestionSet(classLevel, targetCount) {
-        const sourcePool = classLevel === "12" ? BSEB_12TH_BANK : BSEB_10TH_BANK;
-        const expanded = [];
-        for (let i = 0; i < targetCount; i += 1) {
-          const item = sourcePool[i % sourcePool.length];
-          const round = Math.floor(i / sourcePool.length) + 1;
-          const formattedPrompt = round > 1 ? `[सेट ${round}] ${item.q}` : item.q;
-          expanded.push(
-            shuffleQuestionWithAnswerTracking({
-              sub: item.sub,
-              q: formattedPrompt,
-              opts: item.opts,
-              ans: item.ans
-            })
-          );
-        }
-        return fisherYatesShuffle(expanded);
-      }
-
-      /* =====================================================================
-         4. UI NAVIGATION, TOASTS & IMMEDIATE HEADER/HOME RENDERING
-         ===================================================================== */
-      let toastTimer = null;
-
-      function showToast(msg) {
-        const el = document.getElementById("toastMessage");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove("hidden");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.classList.add("hidden");
-        }, 3200);
-      }
-
-      function showScreen(targetId) {
-        ["homeScreen", "liveSetupScreen", "quizScreen", "resultScreen", "adminScreen"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.classList.add("hidden");
-        });
-        const targetEl = document.getElementById(targetId);
-        if (targetEl) targetEl.classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function renderHomeAndHeaderImmediately() {
-        const now = new Date();
-        const dayIdx = now.getDay();
-        const dayName = DAY_NAMES[dayIdx] || "मंगलवार";
-        const cfg = getAdminConfig();
-        const isLiveDay = LIVE_DAYS.includes(dayIdx) || cfg.demoOverride;
-
-        document.getElementById("currentDayBadge").textContent = dayName;
-        document.getElementById("deviceIdDisplay").textContent = getDeviceId();
-
-        document.querySelectorAll("#scheduleChipsRow .schedule-chip").forEach((chip) => {
-          if (Number(chip.dataset.day) === dayIdx) {
-            chip.classList.add("today-active");
-          } else {
-            chip.classList.remove("today-active");
-          }
-        });
-
-        const hrsStr = (cfg.durationMinutes / 60).toFixed(cfg.durationMinutes % 60 === 0 ? 0 : 1);
-        document.getElementById("liveStatusBanner").textContent = isLiveDay
-          ? `🟢 लाइव टेस्ट खुला है • ${cfg.questionCount} प्रश्न • ${cfg.durationMinutes} मिनट (${hrsStr} घंटे)`
-          : `📅 लाइव टेस्ट: रविवार, बुधवार, शुक्रवार • ${cfg.questionCount} प्रश्न • ${cfg.durationMinutes} मिनट`;
-
-        document.getElementById("liveConfigSummary").textContent =
-          `प्रश्न: ${cfg.questionCount} • समय: ${cfg.durationMinutes} मिनट (${hrsStr} घंटे) • प्रश्न व विकल्प शफ़ल`;
-      }
-
-      /* =====================================================================
-         5. 5-TAP ADMIN GESTURE & ON-SCREEN PIN MODAL (PIN: 9135)
-         ===================================================================== */
-      let tapCount = 0;
+      const devId = "DEV-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      let sessionCode = "BSEB2026";
+      let clsSel = "10";
+      let slotSel = "09:00";
+      let requests = [];
+      let taps = 0;
       let tapTimer = null;
 
-      function handleWelcomeCardTap() {
-        tapCount += 1;
-        clearTimeout(tapTimer);
-        tapTimer = setTimeout(() => {
-          tapCount = 0;
-          const badge = document.getElementById("tapCounterDisplay");
-          if (badge) badge.classList.add("hidden");
-        }, 2500);
+      let quiz = { title: "", list: [], idx: 0, picked: [], score: 0 };
 
-        const badge = document.getElementById("tapCounterDisplay");
-        if (badge && tapCount > 1 && tapCount < 5) {
-          badge.textContent = `एडमिन टैप: ${tapCount} / 5`;
-          badge.classList.remove("hidden");
-        }
+      const SCREENS = ["homeScreen", "tourScreen", "adminScreen", "quizScreen", "resultScreen"];
 
-        if (tapCount >= 5) {
-          tapCount = 0;
-          if (badge) badge.classList.add("hidden");
-          openPinModal();
-        }
+      function openScreen(id) {
+        SCREENS.forEach((s) => {
+          const el = document.getElementById(s);
+          if (el) el.classList.toggle("hidden", s !== id);
+        });
       }
 
-      function openPinModal() {
-        document.getElementById("adminPinInput").value = "";
-        document.getElementById("pinErrorText").textContent = "";
-        document.getElementById("pinModalBackdrop").classList.remove("hidden");
-        setTimeout(() => {
-          const inp = document.getElementById("adminPinInput");
-          if (inp) inp.focus();
-        }, 50);
+      function notify(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.remove("hidden");
+        clearTimeout(notify._t);
+        notify._t = setTimeout(() => t.classList.add("hidden"), 2500);
       }
 
-      function closePinModal() {
-        document.getElementById("pinModalBackdrop").classList.add("hidden");
-        document.getElementById("pinErrorText").textContent = "";
+      function curSlot() {
+        return SLOTS.find((s) => s.id === slotSel) || SLOTS[0];
       }
 
-      function verifyAdminPin() {
-        const entered = document.getElementById("adminPinInput").value.trim();
-        if (entered === ADMIN_PIN) {
-          closePinModal();
-          openAdminScreen();
-        } else {
-          document.getElementById("pinErrorText").textContent = "❌ गलत PIN! सही PIN (9135) दर्ज करें।";
-        }
+      function myReq() {
+        return requests.find((r) => r.devId === devId) || null;
       }
 
-      function openAdminScreen() {
-        const cfg = getAdminConfig();
-        document.getElementById("adminQuestionCountSelect").value = String(cfg.questionCount);
-        document.getElementById("adminDurationMinutesInput").value = String(cfg.durationMinutes);
-        document.getElementById("adminSessionCodeInput").value = cfg.sessionCode;
-        document.getElementById("adminDemoOverrideSelect").value = String(cfg.demoOverride);
-        document.getElementById("adminDeviceLockSelect").value = String(cfg.deviceLock);
-        showScreen("adminScreen");
+      function validUtr(val) {
+        // अपना UTR नंबर सही-सही डालिएगा, उससे मैच होना चाहिए (12 अंकों का वैध UTR)
+        const digits = String(val || "").replace(/\D/g, "");
+        if (!/^\d{12}$/.test(digits)) return false;
+        if (/^(\d)\1{11}$/.test(digits)) return false;
+        return true;
       }
 
-      function handleSaveAdminSettings() {
-        const qVal = Number(document.getElementById("adminQuestionCountSelect").value);
-        const durVal = Number(document.getElementById("adminDurationMinutesInput").value);
-        const codeVal = (document.getElementById("adminSessionCodeInput").value || "").trim().toUpperCase();
-        const overrideVal = document.getElementById("adminDemoOverrideSelect").value === "true";
-        const lockVal = document.getElementById("adminDeviceLockSelect").value === "true";
+      function makeQr(upi, amt) {
+        const uri = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent("Pritam Singh")}&am=${encodeURIComponent(String(amt))}&cu=INR`;
+        const n = 25;
+        const m = Array.from({ length: n }, () => Array(n).fill(false));
+        const lock = Array.from({ length: n }, () => Array(n).fill(false));
 
-        const updated = {
-          questionCount: [250, 300, 350].includes(qVal) ? qVal : 250,
-          durationMinutes: Number.isFinite(durVal) && durVal >= 5 && durVal <= 360 ? Math.round(durVal) : 180,
-          sessionCode: codeVal || "BSEB2026",
-          demoOverride: overrideVal,
-          deviceLock: lockVal
+        const finder = (top, left) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = top + r;
+              const cc = left + c;
+              if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+              lock[rr][cc] = true;
+              const edge = r === 0 || r === 6 || c === 0 || c === 6;
+              const core = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              m[rr][cc] = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (edge || core);
+            }
+          }
         };
 
-        saveAdminConfig(updated);
-        renderHomeAndHeaderImmediately();
-        showToast("✅ एडमिन सेटिंग्स सेव हो गई हैं!");
-        showScreen("homeScreen");
-      }
+        finder(0, 0);
+        finder(0, n - 7);
+        finder(n - 7, 0);
 
-      function handleResetDeviceLock() {
-        const todayIso = new Date().toISOString().slice(0, 10);
-        removeStorage("bseb_portal_session_lock_" + todayIso);
-        showToast("🔄 आज का डिवाइस सेशन लॉक रीसेट हो गया है।");
-      }
-
-      /* =====================================================================
-         6. LIVE TEST & FREE PRACTICE TEST ENGINE
-         ===================================================================== */
-      let chosenClass = "10";
-      const quizState = {
-        mode: "practice",
-        classCode: "10",
-        studentLabel: "प्रैक्टिस छात्र",
-        questions: [],
-        answers: [],
-        currentIndex: 0,
-        secondsRemaining: 1500,
-        timerInterval: null
-      };
-
-      function setSelectedClass(cls) {
-        chosenClass = cls === "12" ? "12" : "10";
-        document.getElementById("chooseClass10Btn").classList.toggle("selected", chosenClass === "10");
-        document.getElementById("chooseClass12Btn").classList.toggle("selected", chosenClass === "12");
-      }
-
-      function handleOpenLiveTest() {
-        const todayDay = new Date().getDay();
-        const cfg = getAdminConfig();
-        const allowed = LIVE_DAYS.includes(todayDay) || cfg.demoOverride;
-
-        if (!allowed) {
-          showToast("⏳ लाइव टेस्ट केवल रविवार, बुधवार और शुक्रवार को खुलता है (या एडमिन से Demo Override चालू करें)।");
-          return;
-        }
-
-        document.getElementById("liveSetupErrorText").textContent = "";
-        setSelectedClass(chosenClass);
-        renderHomeAndHeaderImmediately();
-        showScreen("liveSetupScreen");
-      }
-
-      function handleLaunchLiveTest() {
-        const cfg = getAdminConfig();
-        const studentName = document.getElementById("studentNameInput").value.trim();
-        const enteredCode = document.getElementById("sessionCodeInput").value.trim().toUpperCase();
-        const errEl = document.getElementById("liveSetupErrorText");
-
-        if (!studentName) {
-          errEl.textContent = "कृपया छात्र का नाम लिखें।";
-          return;
-        }
-        if (enteredCode !== cfg.sessionCode) {
-          errEl.textContent = "सेशन कोड गलत है। सही कोड दर्ज करें।";
-          return;
-        }
-
-        const todayIso = new Date().toISOString().slice(0, 10);
-        const lockKey = "bseb_portal_session_lock_" + todayIso;
-        if (cfg.deviceLock && readStorage(lockKey)) {
-          errEl.textContent = "इस डिवाइस से आज का लाइव टेस्ट पहले ही सबमिट किया जा चुका है।";
-          return;
-        }
-
-        if (cfg.deviceLock) {
-          writeStorage(lockKey, getDeviceId());
-        }
-
-        errEl.textContent = "";
-        const bank = generateShuffledQuestionSet(chosenClass, cfg.questionCount);
-        startQuiz({
-          mode: "live",
-          classCode: chosenClass,
-          studentLabel: `${studentName} (कक्षा ${chosenClass}वीं)`,
-          questions: bank,
-          secondsRemaining: cfg.durationMinutes * 60
-        });
-      }
-
-      function handleStartFreePractice(targetCls) {
-        const cls = targetCls === "12" ? "12" : "10";
-        const bank = generateShuffledQuestionSet(cls, 25);
-        startQuiz({
-          mode: "practice",
-          classCode: cls,
-          studentLabel: `फ़्री प्रैक्टिस छात्र (कक्षा ${cls}वीं)`,
-          questions: bank,
-          secondsRemaining: 25 * 60
-        });
-      }
-
-      function startQuiz(options) {
-        clearInterval(quizState.timerInterval);
-        quizState.mode = options.mode;
-        quizState.classCode = options.classCode;
-        quizState.studentLabel = options.studentLabel;
-        quizState.questions = options.questions;
-        quizState.answers = new Array(options.questions.length).fill(null);
-        quizState.currentIndex = 0;
-        quizState.secondsRemaining = options.secondsRemaining;
-
-        const isPractice = quizState.mode === "practice";
-        document.getElementById("practiceSwitcherCard").classList.toggle("hidden", !isPractice);
-
-        const b10 = document.getElementById("switchPractice10Btn");
-        const b12 = document.getElementById("switchPractice12Btn");
-        b10.style.background = quizState.classCode === "10" ? "var(--gold)" : "#2e175b";
-        b10.style.color = quizState.classCode === "10" ? "#17092e" : "#ffffff";
-        b12.style.background = quizState.classCode === "12" ? "var(--gold)" : "#2e175b";
-        b12.style.color = quizState.classCode === "12" ? "#17092e" : "#ffffff";
-
-        document.getElementById("quizHeaderTitle").textContent = isPractice
-          ? `फ़्री प्रैक्टिस • कक्षा ${quizState.classCode}वीं`
-          : `BSEB लाइव टेस्ट • कक्षा ${quizState.classCode}वीं`;
-
-        document.getElementById("paletteDrawer").classList.add("hidden");
-        document.getElementById("submitConfirmBackdrop").classList.add("hidden");
-
-        showScreen("quizScreen");
-        buildPaletteDrawer();
-        renderQuestionView();
-        renderTimerView();
-
-        quizState.timerInterval = setInterval(() => {
-          quizState.secondsRemaining -= 1;
-          renderTimerView();
-          if (quizState.secondsRemaining <= 0) {
-            clearInterval(quizState.timerInterval);
-            finalizeScorecard();
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const rr = 18 + r;
+            const cc = 18 + c;
+            lock[rr][cc] = true;
+            m[rr][cc] = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
           }
-        }, 1000);
-      }
-
-      function renderTimerView() {
-        const totalSec = Math.max(0, quizState.secondsRemaining);
-        const hrs = Math.floor(totalSec / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-        const pad = (n) => String(n).padStart(2, "0");
-        document.getElementById("quizCountdownText").textContent = `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
-      }
-
-      function renderQuestionView() {
-        const total = quizState.questions.length;
-        const idx = quizState.currentIndex;
-        const qData = quizState.questions[idx];
-        if (!qData) return;
-
-        const answeredCount = quizState.answers.filter((a) => a !== null).length;
-        document.getElementById("quizCounterText").textContent = `प्रश्न ${idx + 1} / ${total}`;
-        document.getElementById("qSubjectText").textContent = `विषय: ${qData.sub}`;
-        document.getElementById("qAnsweredText").textContent = `हल: ${answeredCount}/${total}`;
-        document.getElementById("qPromptText").textContent = `${idx + 1}. ${qData.q}`;
-
-        const badges = ["A", "B", "C", "D"];
-        const stackEl = document.getElementById("qOptionsContainer");
-        stackEl.innerHTML = "";
-
-        qData.opts.forEach((optLabel, optIdx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "option-btn" + (quizState.answers[idx] === optIdx ? " selected" : "");
-
-          const badgeSpan = document.createElement("span");
-          badgeSpan.className = "option-badge";
-          badgeSpan.textContent = badges[optIdx] || String(optIdx + 1);
-
-          const textSpan = document.createElement("span");
-          textSpan.textContent = optLabel;
-
-          btn.appendChild(badgeSpan);
-          btn.appendChild(textSpan);
-
-          btn.addEventListener("click", () => {
-            quizState.answers[idx] = optIdx;
-            renderQuestionView();
-            markPaletteAnswered(idx);
-          });
-
-          stackEl.appendChild(btn);
-        });
-
-        highlightCurrentPaletteBtn();
-      }
-
-      function buildPaletteDrawer() {
-        const drawer = document.getElementById("paletteDrawer");
-        drawer.innerHTML = "";
-        quizState.questions.forEach((_, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "palette-num-btn" + (quizState.answers[idx] !== null ? " answered" : "");
-          btn.id = "pal_btn_" + idx;
-          btn.textContent = String(idx + 1);
-          btn.addEventListener("click", () => {
-            quizState.currentIndex = idx;
-            renderQuestionView();
-          });
-          drawer.appendChild(btn);
-        });
-        highlightCurrentPaletteBtn();
-      }
-
-      function markPaletteAnswered(idx) {
-        const btn = document.getElementById("pal_btn_" + idx);
-        if (btn && quizState.answers[idx] !== null) {
-          btn.classList.add("answered");
         }
-      }
 
-      function highlightCurrentPaletteBtn() {
-        document.querySelectorAll("#paletteDrawer .palette-num-btn").forEach((el) => {
-          el.classList.remove("current");
-        });
-        const cur = document.getElementById("pal_btn_" + quizState.currentIndex);
-        if (cur) cur.classList.add("current");
-      }
+        for (let i = 8; i < n - 8; i++) {
+          lock[6][i] = true;
+          lock[i][6] = true;
+          m[6][i] = i % 2 === 0;
+          m[i][6] = i % 2 === 0;
+        }
+        lock[n - 8][8] = true;
+        m[n - 8][8] = true;
 
-      function openSubmitConfirmModal() {
-        const total = quizState.questions.length;
-        const done = quizState.answers.filter((a) => a !== null).length;
-        document.getElementById("submitConfirmSummary").textContent =
-          `कुल ${total} प्रश्नों में से आपने ${done} प्रश्नों के उत्तर दिए हैं। क्या आप टेस्ट सबमिट करना चाहते हैं?`;
-        document.getElementById("submitConfirmBackdrop").classList.remove("hidden");
-      }
+        const fmt = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+        for (let i = 0; i < 6; i++) {
+          lock[8][i] = true;
+          m[8][i] = Boolean(fmt[i]);
+          lock[n - 1 - i][8] = true;
+          m[n - 1 - i][8] = Boolean(fmt[i]);
+        }
+        lock[8][7] = true;
+        m[8][7] = Boolean(fmt[6]);
+        lock[8][8] = true;
+        m[8][8] = Boolean(fmt[7]);
+        lock[7][8] = true;
+        m[7][8] = Boolean(fmt[8]);
+        for (let i = 9; i < 15; i++) {
+          lock[14 - i][8] = true;
+          m[14 - i][8] = Boolean(fmt[i]);
+          lock[8][n - 15 + i] = true;
+          m[8][n - 15 + i] = Boolean(fmt[i]);
+        }
 
-      function finalizeScorecard() {
-        clearInterval(quizState.timerInterval);
-        document.getElementById("submitConfirmBackdrop").classList.add("hidden");
+        const bits = [0, 1, 0, 0];
+        const len = Math.min(uri.length, 42);
+        for (let b = 7; b >= 0; b--) bits.push((len >> b) & 1);
+        for (let i = 0; i < len; i++) {
+          const code = uri.charCodeAt(i) & 0xff;
+          for (let b = 7; b >= 0; b--) bits.push((code >> b) & 1);
+        }
+        const pad = [0xec, 0x11];
+        let p = 0;
+        while (bits.length < 360) {
+          const v = pad[p % 2];
+          p += 1;
+          for (let b = 7; b >= 0 && bits.length < 360; b--) bits.push((v >> b) & 1);
+        }
 
-        let correct = 0;
-        let wrong = 0;
-        let skipped = 0;
-
-        quizState.questions.forEach((qItem, i) => {
-          const userPick = quizState.answers[i];
-          if (userPick === null) {
-            skipped += 1;
-          } else if (userPick === qItem.ans) {
-            correct += 1;
-          } else {
-            wrong += 1;
-          }
-        });
-
-        const total = quizState.questions.length;
-        const accuracy = total > 0 ? ((correct / total) * 100).toFixed(1) : "0.0";
-
-        document.getElementById("scoreStudentInfo").textContent = quizState.studentLabel;
-        document.getElementById("scoreMainValue").textContent = `${correct} / ${total}`;
-        document.getElementById("scoreAccuracyValue").textContent = `सटीकता: ${accuracy}%`;
-        document.getElementById("scoreBreakdownBox").innerHTML =
-          `✅ सही उत्तर: <strong style="color:#4ade80;">${correct}</strong><br />` +
-          `❌ गलत उत्तर: <strong style="color:#f87171;">${wrong}</strong><br />` +
-          `⚪ छोड़े गए प्रश्न: <strong style="color:#fde047;">${skipped}</strong><br />` +
-          `🆔 डिवाइस ID: <strong>${getDeviceId()}</strong>`;
-
-        showScreen("resultScreen");
-      }
-
-      /* =====================================================================
-         7. EVENT LISTENERS & BOOTSTRAP
-         ===================================================================== */
-      function wireUpListeners() {
-        document.getElementById("welcomeCard").addEventListener("click", handleWelcomeCardTap);
-
-        document.getElementById("openLiveTestBtn").addEventListener("click", handleOpenLiveTest);
-        document.getElementById("startFreePracticeBtn").addEventListener("click", () => {
-          handleStartFreePractice(chosenClass);
-        });
-        document.getElementById("installPwaBtn").addEventListener("click", handleInstallButtonClick);
-
-        document.getElementById("closeInstallGuideBtn").addEventListener("click", () => {
-          document.getElementById("installGuideBackdrop").classList.add("hidden");
-        });
-        document.getElementById("okInstallGuideBtn").addEventListener("click", () => {
-          document.getElementById("installGuideBackdrop").classList.add("hidden");
-        });
-
-        document.getElementById("closePinModalBtn").addEventListener("click", closePinModal);
-        document.getElementById("verifyPinBtn").addEventListener("click", verifyAdminPin);
-        document.getElementById("adminPinInput").addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            verifyAdminPin();
-          }
-        });
-        document.querySelectorAll("#pinKeypadGrid .pin-key").forEach((keyBtn) => {
-          keyBtn.addEventListener("click", () => {
-            const digit = keyBtn.dataset.digit;
-            const pinInp = document.getElementById("adminPinInput");
-            if (!pinInp) return;
-            if (digit === "clear") {
-              pinInp.value = "";
-            } else if (digit === "del") {
-              pinInp.value = pinInp.value.slice(0, -1);
-            } else if (pinInp.value.length < 6) {
-              pinInp.value += digit;
+        let ptr = 0;
+        let up = true;
+        for (let col = n - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          const rows = up ? Array.from({ length: n }, (_, k) => n - 1 - k) : Array.from({ length: n }, (_, k) => k);
+          for (const r of rows) {
+            for (const c of [col, col - 1]) {
+              if (c < 0 || lock[r][c]) continue;
+              const bit = ptr < bits.length ? bits[ptr++] : 0;
+              const masked = (r + c) % 2 === 0 ? bit ^ 1 : bit;
+              m[r][c] = masked === 1;
             }
+          }
+          up = !up;
+        }
+
+        const padPx = 14;
+        const cellPx = 6;
+        const totalPx = padPx * 2 + n * cellPx;
+        let svg = `<rect width="${totalPx}" height="${totalPx}" rx="10" fill="#ffffff"/>`;
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (m[r][c]) {
+              svg += `<rect x="${padPx + c * cellPx}" y="${padPx + r * cellPx}" width="${cellPx}" height="${cellPx}" fill="#050505"/>`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 ${totalPx} ${totalPx}" aria-label="QR Code">${svg}</svg>`;
+      }
+
+      function renderAll() {
+        const now = new Date();
+        document.getElementById("dayBadge").textContent = DAYS[now.getDay()];
+        document.getElementById("devBadge").textContent = devId;
+        document.getElementById("admDevLabel").textContent = devId;
+
+        document.querySelectorAll(".day").forEach((el) => {
+          el.classList.toggle("now", Number(el.dataset.d) === now.getDay());
+        });
+
+        const hGrid = document.getElementById("homeSlots");
+        const pGrid = document.getElementById("paySlots");
+        hGrid.innerHTML = "";
+        pGrid.innerHTML = "";
+
+        SLOTS.forEach((s) => {
+          const hItem = document.createElement("div");
+          hItem.className = "slot" + (s.id === slotSel ? " sel" : "");
+          hItem.innerHTML = `<div style="font-weight:800;color:var(--gold2);">${s.label}</div><div style="font-weight:900;">₹${s.fee}</div><div style="font-size:8.5px;color:var(--muted);">₹${s.p1}/₹${s.p2}/₹${s.p3}</div>`;
+          hGrid.appendChild(hItem);
+
+          const pItem = document.createElement("button");
+          pItem.type = "button";
+          pItem.className = "slot" + (s.id === slotSel ? " sel" : "");
+          pItem.style.cursor = "pointer";
+          pItem.innerHTML = `<div style="font-weight:800;color:var(--gold2);">${s.label}</div><div style="font-weight:900;">₹${s.fee}</div><div style="font-size:8px;color:#86efac;">1st ₹${s.p1}</div>`;
+          pItem.addEventListener("click", () => {
+            slotSel = s.id;
+            renderAll();
           });
+          pGrid.appendChild(pItem);
         });
 
-        document.getElementById("closeAdminScreenBtn").addEventListener("click", () => showScreen("homeScreen"));
-        document.getElementById("saveAdminConfigBtn").addEventListener("click", handleSaveAdminSettings);
-        document.getElementById("resetDeviceLockBtn").addEventListener("click", handleResetDeviceLock);
+        const sl = curSlot();
+        document.getElementById("prizeLine").textContent = `1st: ₹${sl.p1} • 2nd: ₹${sl.p2} • 3rd: ₹${sl.p3}`;
+        document.getElementById("feeLine").textContent = `आपकी एंट्री फ़ीस (${sl.label}): ₹${sl.fee}`;
+        document.getElementById("qrTitle").textContent = `${sl.label} • एंट्री फ़ीस: ₹${sl.fee}`;
+        document.getElementById("qrHolder").innerHTML = makeQr(UPI_ID, sl.fee);
 
-        document.getElementById("backFromLiveSetupBtn").addEventListener("click", () => showScreen("homeScreen"));
-        document.getElementById("chooseClass10Btn").addEventListener("click", () => setSelectedClass("10"));
-        document.getElementById("chooseClass12Btn").addEventListener("click", () => setSelectedClass("12"));
-        document.getElementById("launchLiveQuizBtn").addEventListener("click", handleLaunchLiveTest);
+        renderAdminDevices();
 
-        document.getElementById("switchPractice10Btn").addEventListener("click", () => handleStartFreePractice("10"));
-        document.getElementById("switchPractice12Btn").addEventListener("click", () => handleStartFreePractice("12"));
-        document.getElementById("exitPracticeHomeBtn").addEventListener("click", () => {
-          clearInterval(quizState.timerInterval);
-          showScreen("homeScreen");
-        });
+        const mine = myReq();
+        const msgEl = document.getElementById("statusMsgBox");
+        if (mine && mine.status === "APPROVED") {
+          msgEl.className = "msg-ok";
+          msgEl.innerHTML = `✅ <strong>पेमेंट कन्फ़र्म (${mine.devId}):</strong><br />रूम ID: <strong>${mine.roomId}</strong> • पासवर्ड: <strong>${mine.roomPass}</strong> • कोड: <strong>${sessionCode}</strong>`;
+        } else if (mine && mine.status === "INVALID_UTR") {
+          msgEl.className = "msg-warn";
+          msgEl.style.borderColor = "#f87171";
+          msgEl.style.color = "#fecaca";
+          msgEl.innerHTML = `❌ <strong>आपका UTR नंबर मैच नहीं कर रहा है। अपना UTR नंबर सही-सही डालिएगा, उससे मैच होना चाहिए।</strong><br /><span style="font-size:11px;">सही 12 अंकों का UTR नंबर डालें • डिवाइस: <strong>${mine.devId}</strong></span>`;
+        } else {
+          msgEl.className = "msg-warn";
+          msgEl.style.borderColor = "#f59e0b";
+          msgEl.style.color = "#fde68a";
+          msgEl.innerHTML = `⏳ <strong>अभी आपका पेमेंट पेंडिंग में है। थोड़ा देर इंतजार कीजिए, आपको रूम आईडी और कोड सब मिल जाएगा।</strong><br /><span style="font-size:11px;">डिवाइस: <strong>${devId}</strong></span>`;
+        }
+      }
 
-        document.getElementById("prevQuestionBtn").addEventListener("click", () => {
-          if (quizState.currentIndex > 0) {
-            quizState.currentIndex -= 1;
-            renderQuestionView();
+      function renderAdminDevices() {
+        const box = document.getElementById("admDevList");
+        box.innerHTML = "";
+        if (requests.length === 0) {
+          box.innerHTML = `<div class="muted" style="background:#0d041d;border:1px dashed var(--line);border-radius:10px;padding:9px;margin-top:4px;">अभी किसी डिवाइस ने पेमेंट सबमिट नहीं किया है।</div>`;
+          return;
+        }
+
+        requests.forEach((r, i) => {
+          const card = document.createElement("div");
+          card.className = "dev-item" + (r.status === "APPROVED" ? " done" : "");
+          const ok = r.status === "APPROVED";
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <div style="font-size:13px;font-weight:900;color:var(--gold2);">${i + 1}. डिवाइस: ${r.devId}</div>
+              <span class="badge">${ok ? "कन्फ़र्म" : "पेंडिंग"}</span>
+            </div>
+            <div class="muted" style="color:#fff;margin-top:4px;">नाम: <strong>${r.name}</strong> • ${r.slotLabel} • ₹${r.fee}${r.utr ? ` • UTR: <strong>${r.utr}</strong>` : ""}</div>
+            ${
+              ok
+                ? `<div class="muted" style="color:#86efac;font-weight:700;margin-top:4px;">रूम ID: ${r.roomId} | पासवर्ड: ${r.roomPass}</div>
+                   <button type="button" class="btn btn-err" style="margin-top:7px;padding:7px 10px;font-size:12px;" data-no="${r.devId}">
+                     <span>❌ अभी तक पेमेंट नहीं किया है</span>
+                     <span>↺</span>
+                   </button>`
+                : `<div class="col" style="margin-top:7px;gap:6px;">
+                     <button type="button" class="btn btn-ok" style="padding:8px 10px;font-size:12px;" data-yes="${r.devId}">
+                       <span>✅ पेमेंट आ गया — इसी डिवाइस (${r.devId}) को भेजें</span>
+                       <span>➔</span>
+                     </button>
+                     <button type="button" class="btn btn-err" style="padding:7px 10px;font-size:12px;" data-no="${r.devId}">
+                       <span>❌ अभी तक पेमेंट नहीं किया है</span>
+                       <span>✕</span>
+                     </button>
+                   </div>`
+            }
+          `;
+
+          const yesBtn = card.querySelector("[data-yes]");
+          if (yesBtn) {
+            yesBtn.addEventListener("click", () => {
+              const sl = SLOTS.find((x) => x.id === r.slotId) || curSlot();
+              const clean = sl.id.replace(":", "");
+              r.status = "APPROVED";
+              r.roomId = `ROOM-${clean}-${sessionCode}`;
+              r.roomPass = `PASS-${clean}${r.devId.slice(-4)}`;
+              renderAll();
+              notify(`✅ केवल ${r.devId} को रूम ID व पासवर्ड भेजा गया`);
+            });
           }
-        });
-        document.getElementById("nextQuestionBtn").addEventListener("click", () => {
-          if (quizState.currentIndex < quizState.questions.length - 1) {
-            quizState.currentIndex += 1;
-            renderQuestionView();
-          } else {
-            showToast("यह अंतिम प्रश्न है। 'टेस्ट सबमिट करें' बटन दबाएं।");
+
+          const noBtn = card.querySelector("[data-no]");
+          if (noBtn) {
+            noBtn.addEventListener("click", () => {
+              r.status = "PENDING";
+              r.roomId = "";
+              r.roomPass = "";
+              renderAll();
+              notify(`❌ ${r.devId}: अभी तक पेमेंट नहीं किया है`);
+            });
           }
-        });
-        document.getElementById("togglePaletteBtn").addEventListener("click", () => {
-          document.getElementById("paletteDrawer").classList.toggle("hidden");
-        });
-        document.getElementById("triggerSubmitModalBtn").addEventListener("click", openSubmitConfirmModal);
-        document.getElementById("cancelSubmitConfirmBtn").addEventListener("click", () => {
-          document.getElementById("submitConfirmBackdrop").classList.add("hidden");
-        });
-        document.getElementById("confirmSubmitQuizBtn").addEventListener("click", finalizeScorecard);
 
-        document.getElementById("returnHomeBtn").addEventListener("click", () => showScreen("homeScreen"));
+          box.appendChild(card);
+        });
       }
 
-      function initPortal() {
-        initLogoFallbackBehavior();
-        initPwaSetup();
-        wireUpListeners();
-        renderHomeAndHeaderImmediately();
+      function beginQuiz(c, heading) {
+        const list = BANK[c] || BANK["10"];
+        quiz = { title: heading, list, idx: 0, picked: new Array(list.length).fill(null), score: 0 };
+        drawQuiz();
+        openScreen("quizScreen");
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initPortal);
-      } else {
-        initPortal();
+      function drawQuiz() {
+        const item = quiz.list[quiz.idx];
+        document.getElementById("qTitle").textContent = quiz.title;
+        document.getElementById("qCountTxt").textContent = `प्रश्न ${quiz.idx + 1} / ${quiz.list.length}`;
+        document.getElementById("qScoreTxt").textContent = `अंक: ${quiz.score}`;
+        document.getElementById("qBody").textContent = item.q;
+
+        const wrap = document.getElementById("qOpts");
+        wrap.innerHTML = "";
+        item.o.forEach((opt, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn " + (quiz.picked[quiz.idx] === i ? "btn-gold" : "btn-dark");
+          b.style.justifyContent = "flex-start";
+          b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+          b.addEventListener("click", () => {
+            quiz.picked[quiz.idx] = i;
+            let sc = 0;
+            quiz.list.forEach((qObj, idx) => {
+              if (quiz.picked[idx] === qObj.a) sc += 1;
+            });
+            quiz.score = sc;
+            drawQuiz();
+          });
+          wrap.appendChild(b);
+        });
       }
+
+      document.getElementById("demo10Btn").addEventListener("click", () => beginQuiz("10", "डेमो 10वीं टेस्ट"));
+      document.getElementById("demo12Btn").addEventListener("click", () => beginQuiz("12", "डेमो 12वीं टेस्ट"));
+
+      document.getElementById("fiveTapCard").addEventListener("click", () => {
+        taps += 1;
+        clearTimeout(tapTimer);
+        if (taps >= 5) {
+          taps = 0;
+          document.getElementById("tapStatus").textContent = "";
+          document.getElementById("pinField").value = "";
+          document.getElementById("pinBox").classList.remove("hidden");
+          return;
+        }
+        document.getElementById("tapStatus").textContent = `एडमिन टैप: ${taps} / 5`;
+        tapTimer = setTimeout(() => {
+          taps = 0;
+          document.getElementById("tapStatus").textContent = "";
+        }, 2000);
+      });
+
+      document.getElementById("demoAdminBtn").addEventListener("click", () => {
+        document.getElementById("pinField").value = "";
+        document.getElementById("pinBox").classList.remove("hidden");
+      });
+
+      document.getElementById("pinCancelBtn").addEventListener("click", () => {
+        document.getElementById("pinBox").classList.add("hidden");
+      });
+
+      document.getElementById("pinOkBtn").addEventListener("click", () => {
+        if ((document.getElementById("pinField").value || "").trim() !== PIN) {
+          notify("गलत PIN! 9135 डालें");
+          return;
+        }
+        document.getElementById("pinBox").classList.add("hidden");
+        document.getElementById("f09").value = SLOTS[0].fee;
+        document.getElementById("f12").value = SLOTS[1].fee;
+        document.getElementById("f15").value = SLOTS[2].fee;
+        document.getElementById("f18").value = SLOTS[3].fee;
+        document.getElementById("f21").value = SLOTS[4].fee;
+        document.getElementById("admCodeInp").value = sessionCode;
+        openScreen("adminScreen");
+      });
+
+      document.getElementById("joinTourBtn").addEventListener("click", () => openScreen("tourScreen"));
+      document.getElementById("freeTestBtn").addEventListener("click", () => beginQuiz(clsSel, `फ़्री टेस्ट (${clsSel}वीं)`));
+      document.getElementById("backFromTourBtn").addEventListener("click", () => openScreen("homeScreen"));
+
+      document.getElementById("cls10Btn").addEventListener("click", () => {
+        clsSel = "10";
+        document.getElementById("cls10Btn").className = "btn btn-gold";
+        document.getElementById("cls12Btn").className = "btn btn-dark";
+      });
+
+      document.getElementById("cls12Btn").addEventListener("click", () => {
+        clsSel = "12";
+        document.getElementById("cls12Btn").className = "btn btn-gold";
+        document.getElementById("cls10Btn").className = "btn btn-dark";
+      });
+
+      document.getElementById("paidSubmitBtn").addEventListener("click", () => {
+        const name = (document.getElementById("nameInp").value || "").trim() || "छात्र";
+        const utr = (document.getElementById("utrInp").value || "").trim();
+        const sl = curSlot();
+        const okUtr = validUtr(utr);
+
+        const idx = requests.findIndex((r) => r.devId === devId);
+        const rec = {
+          devId,
+          name,
+          slotId: sl.id,
+          slotLabel: sl.label,
+          fee: sl.fee,
+          utr,
+          status: okUtr ? "PENDING" : "INVALID_UTR",
+          roomId: "",
+          roomPass: ""
+        };
+        if (idx >= 0) requests[idx] = rec;
+        else requests.push(rec);
+
+        renderAll();
+        if (!okUtr) notify("❌ आपका UTR नंबर मैच नहीं कर रहा है। अपना UTR नंबर सही-सही डालिएगा, उससे मैच होना चाहिए।");
+        else notify("⏳ अभी आपका पेमेंट पेंडिंग में है। थोड़ा देर इंतजार कीजिए...");
+      });
+
+      document.getElementById("enterTestBtn").addEventListener("click", () => {
+        const name = (document.getElementById("nameInp").value || "").trim();
+        const codeField = document.getElementById("codeInp");
+        const code = ((codeField ? codeField.value : sessionCode) || "").trim().toUpperCase();
+        if (!name) return notify("कृपया छात्र का नाम लिखें");
+        if (code !== sessionCode) return notify(`सेशन कोड ${sessionCode} डालें`);
+
+        const mine = myReq();
+        if (!mine || mine.status !== "APPROVED") {
+          renderAll();
+          if (mine && mine.status === "INVALID_UTR") notify("❌ आपका UTR नंबर मैच नहीं कर रहा है। अपना UTR नंबर सही-सही डालिएगा, उससे मैच होना चाहिए।");
+          else notify("⏳ अभी आपका पेमेंट पेंडिंग में है। थोड़ा देर इंतजार कीजिए...");
+          return;
+        }
+        beginQuiz(clsSel, `लाइव टेस्ट (${clsSel}वीं • ${curSlot().label})`);
+      });
+
+      document.getElementById("saveFeesBtn").addEventListener("click", () => {
+        SLOTS[0].fee = Math.max(0, Number(document.getElementById("f09").value) || 0);
+        SLOTS[1].fee = Math.max(0, Number(document.getElementById("f12").value) || 0);
+        SLOTS[2].fee = Math.max(0, Number(document.getElementById("f15").value) || 0);
+        SLOTS[3].fee = Math.max(0, Number(document.getElementById("f18").value) || 0);
+        SLOTS[4].fee = Math.max(0, Number(document.getElementById("f21").value) || 0);
+        const newCode = (document.getElementById("admCodeInp").value || "").trim().toUpperCase();
+        if (newCode) sessionCode = newCode;
+        renderAll();
+        notify("✅ फ़ीस व कोड सेव हो गए!");
+        openScreen("homeScreen");
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        requests.forEach((r) => {
+          r.status = "PENDING";
+          r.roomId = "";
+          r.roomPass = "";
+        });
+        renderAll();
+        notify("🔄 पेंडिंग रीसेट हो गया");
+      });
+
+      document.getElementById("closeAdminBtn").addEventListener("click", () => openScreen("homeScreen"));
+
+      document.getElementById("qPrevBtn").addEventListener("click", () => {
+        if (quiz.idx > 0) {
+          quiz.idx -= 1;
+          drawQuiz();
+        }
+      });
+
+      document.getElementById("qNextBtn").addEventListener("click", () => {
+        if (quiz.idx < quiz.list.length - 1) {
+          quiz.idx += 1;
+          drawQuiz();
+        }
+      });
+
+      document.getElementById("qEndBtn").addEventListener("click", () => {
+        document.getElementById("resBig").textContent = `${quiz.score} / ${quiz.list.length}`;
+        document.getElementById("resSub").textContent = `${quiz.title} • डिवाइस: ${devId}`;
+        openScreen("resultScreen");
+      });
+
+      document.getElementById("resHomeBtn").addEventListener("click", () => openScreen("homeScreen"));
+
+      renderAll();
     })();
   </script>
 </body>
 </html>
+```
